@@ -72,7 +72,9 @@ h1{margin:14px 0 4px;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;letter
 .hint{margin:10px 4px 0;font-size:13px;color:var(--muted)}
 
 /* crm */
-.crm{display:grid;gap:16px}
+.crm{display:grid;gap:16px;min-width:0}
+.grid>*{min-width:0}
+.panel{min-width:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .panel h2{margin:0 0 2px;font-size:17px}
 .panel .muted{margin:0 0 14px;color:var(--muted);font-size:13.5px}
@@ -114,7 +116,7 @@ footer{padding:0 0 30px;color:var(--muted);font-size:13px}
 
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
-@media(max-width:980px){.grid{grid-template-columns:1fr}.phone{max-width:420px;width:100%;margin-inline:auto;height:580px}.steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}}
+@media(max-width:980px){.caption{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;min-width:0;box-shadow:0 10px 30px rgba(0,0,0,.18);font-weight:600}.grid{grid-template-columns:1fr}.phone{max-width:420px;width:100%;margin-inline:auto;height:580px}.steps{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}}
 @media(max-width:560px){.steps{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr;gap:8px}.kpi{padding:10px}.kpi strong{font-size:20px}.fiche dl{grid-template-columns:1fr 1fr}.hello{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -305,7 +307,7 @@ function setStep(n,text){
   [...$('steps').children].forEach((li,i)=>{li.classList.toggle('on',i===n-1);li.classList.toggle('done',i<n-1);});
   if(text!==undefined)$('caption').textContent=text;
 }
-function highlight(el){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(el)el.classList.add('hl');}
+function highlight(el){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(el){el.classList.add('hl');if(innerWidth<980)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}}
 
 /* ---- conversation ---- */
 async function send(text,id=run){
@@ -364,6 +366,7 @@ async function guided(){
     await step(4,'4. Le prospect est classé « Chaud » dans le pipeline et transmis au conseiller, prêt à être rappelé.',$('pipeline'),3200);
     highlight(null);
     setStep(5,'À vous : écrivez un message comme un client dans le téléphone (ex. « villa à Anfa, 6 millions, urgent »).');
+    if(innerWidth<980)$('phone').scrollIntoView({behavior:'smooth',block:'center'});
   }catch(e){}
   $('play').disabled=false;
 }
