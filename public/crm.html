@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="robots" content="noindex">
+  <title>Casa Immo Store | Démo CRM</title>
+  <style>
+    :root{
+      --bg:#f3f5f7;--panel:#fff;--panel-2:#f8fafb;--ink:#17201d;--muted:#6c7672;
+      --line:#dfe5e2;--accent:#087f5b;--accent-strong:#066747;--accent-soft:#e4f4ed;
+      --warm:#c87524;--warm-soft:#fff2e2;--danger:#b84646;--shadow:0 18px 50px rgba(34,55,47,.08);
+      --radius:14px;--sidebar:236px;
+    }
+    body.dark{
+      --bg:#111614;--panel:#171e1b;--panel-2:#1d2622;--ink:#edf4f0;--muted:#9ca9a3;
+      --line:#2c3833;--accent:#42c99a;--accent-strong:#6edbb4;--accent-soft:#17392d;
+      --warm:#f0a04b;--warm-soft:#3c2b17;--danger:#f17f7f;--shadow:0 18px 50px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.45;transition:background .2s,color .2s}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    button:active{transform:translateY(1px)}
+    button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:2px}
+    .app{min-height:100dvh;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr)}
+    .sidebar{position:sticky;top:0;height:100dvh;padding:24px 16px;background:#12251e;color:#e9f4ef;display:flex;flex-direction:column;z-index:40}
+    .brand{display:flex;gap:11px;align-items:center;padding:0 8px 26px}
+    .brand-mark{width:38px;height:38px;border-radius:11px;background:#d9f3e8;color:#075f43;display:grid;place-items:center;font-size:18px;font-weight:800}
+    .brand strong{display:block;font-size:15px;letter-spacing:-.2px}.brand span{color:#99b5aa;font-size:11px}
+    .nav-label{padding:14px 11px 7px;color:#79998d;font-size:10px;text-transform:uppercase;letter-spacing:1.1px;font-weight:700}
+    .nav{display:grid;gap:5px}
+    .nav button{border:0;background:transparent;color:#aac1b8;text-align:left;padding:10px 11px;border-radius:10px;display:flex;align-items:center;gap:10px;transition:.18s ease}
+    .nav button:hover,.nav button.active{background:#213b31;color:#fff}
+    .nav-icon{width:21px;color:#7fd6b5;text-align:center;font-weight:700}
+    .sidebar-foot{margin-top:auto;border-top:1px solid #29443a;padding:18px 8px 4px}
+    .agent{display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#d5aa72;color:#2d2216;display:grid;place-items:center;font-weight:800}
+    .agent small{display:block;color:#89a69b}
+    main{min-width:0;padding:25px 28px 44px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}
+    .title-wrap h1{margin:0;font-size:25px;line-height:1.1;letter-spacing:-.65px}.title-wrap p{margin:7px 0 0;color:var(--muted)}
+    .top-actions{display:flex;gap:9px;align-items:center}.demo-badge{padding:7px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:11px;font-weight:800;letter-spacing:.45px;text-transform:uppercase}
+    .icon-btn,.secondary,.primary{border:1px solid var(--line);border-radius:10px;min-height:38px;padding:0 13px;background:var(--panel);color:var(--ink);font-weight:650;transition:.18s ease;white-space:nowrap}
+    .icon-btn{width:40px;padding:0}.secondary:hover,.icon-btn:hover{border-color:var(--accent);color:var(--accent-strong)}
+    .primary{border-color:var(--accent);background:var(--accent);color:#fff;padding:0 16px}.primary:hover{background:var(--accent-strong)}.primary:disabled{opacity:.55;cursor:not-allowed}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+    .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;min-height:112px;box-shadow:0 4px 18px rgba(31,55,46,.025)}
+    .kpi-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.kpi-token{width:29px;height:29px;border-radius:9px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:800}
+    .kpi strong{display:block;font-size:28px;line-height:1;margin:14px 0 8px;letter-spacing:-1px}.trend{font-size:11px;color:var(--accent-strong)}.trend.neutral{color:var(--muted)}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.75fr);gap:16px;align-items:start}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 25px rgba(31,55,46,.035);overflow:hidden}
+    .panel-head{min-height:66px;padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}
+    .panel-head h2{font-size:15px;margin:0;letter-spacing:-.2px}.panel-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.panel-tools{display:flex;gap:8px}
+    .pipeline{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:1px;background:var(--line);overflow-x:auto}
+    .lane{background:var(--panel-2);padding:14px;min-height:472px}
+    .lane-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;font-size:12px;font-weight:750}.count{min-width:24px;height:24px;border-radius:999px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:10px}
+    .lead{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:9px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;cursor:pointer}
+    .lead:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}.lead.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+    .lead-top{display:flex;justify-content:space-between;gap:8px}.lead strong{font-size:12px}.lead small{display:block;color:var(--muted);margin-top:3px;font-size:10px}.budget{font-size:10px;font-weight:800;color:var(--accent-strong)}
+    .lead-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.tag{border-radius:999px;padding:4px 7px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);font-size:9px}.tag.hot{background:var(--warm-soft);border-color:transparent;color:var(--warm);font-weight:800}
+    .right-stack{display:grid;gap:16px;position:sticky;top:20px}
+    .phone-wrap{padding:16px;background:var(--panel-2)}
+    .phone{height:508px;max-width:370px;margin:auto;border:7px solid #18211e;border-radius:29px;background:#eaf0ed;overflow:hidden;box-shadow:0 18px 40px rgba(18,36,29,.18);display:flex;flex-direction:column}
+    body.dark .phone{background:#dfe8e3}.phone-bar{height:57px;flex:0 0 auto;background:#0c6e51;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px}.phone-avatar{width:35px;height:35px;border-radius:50%;background:#d5aa72;color:#2e2418;display:grid;place-items:center;font-weight:850}.phone-bar strong{font-size:12px;display:block}.phone-bar small{font-size:9px;color:#bfe6d7}.phone-menu{margin-left:auto;font-weight:900}
+    .chat{flex:1;padding:14px 11px 8px;overflow:auto;background-color:#e9efec;background-image:radial-gradient(rgba(16,75,56,.08) .65px,transparent .65px);background-size:13px 13px;scroll-behavior:smooth}
+    .bubble{max-width:84%;padding:8px 10px 6px;border-radius:9px;margin:0 0 8px;box-shadow:0 1px 1px rgba(0,0,0,.08);font-size:10.5px;color:#14211c;animation:pop .25s ease both}.bubble.bot{margin-left:auto;background:#d7f6e7;border-bottom-right-radius:3px}.bubble.user{background:#fff;border-bottom-left-radius:3px}.bubble time{display:block;text-align:right;color:#75827d;font-size:8px;margin-top:4px}
+    .typing{display:inline-flex;gap:3px;padding:10px 12px}.typing i{width:5px;height:5px;border-radius:50%;background:#92a29b;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}
+    .composer{height:48px;background:#f4f7f5;padding:7px;display:flex;gap:6px}.composer input{min-width:0;flex:1;border:0;border-radius:999px;padding:0 12px;background:#fff;color:#53615b;font-size:10px}.send-dot{width:34px;border:0;border-radius:50%;background:#0c7f5d;color:#fff;font-size:15px}
+    .sim-actions{display:flex;gap:9px;padding:0 16px 16px}.sim-actions button{flex:1}
+    .detail{padding:17px}.detail-person{display:flex;gap:12px;align-items:center}.big-avatar{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-weight:850}.detail h3{font-size:14px;margin:0}.detail p{font-size:11px;color:var(--muted);margin:3px 0 0}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.field{background:var(--panel-2);border-radius:10px;padding:10px}.field label{display:block;color:var(--muted);font-size:9px;margin-bottom:3px}.field strong{font-size:11px}
+    .activity{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}.activity h4{font-size:11px;margin:0 0 10px}.event{display:grid;grid-template-columns:7px 1fr;gap:9px;margin:9px 0}.event-mark{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:5px}.event span{font-size:10px}.event small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+    .toast{position:fixed;right:24px;bottom:24px;z-index:90;max-width:340px;background:#12251e;color:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 18px 50px rgba(0,0,0,.28);transform:translateY(18px);opacity:0;pointer-events:none;transition:.25s ease}.toast.show{transform:none;opacity:1}.toast strong{display:block;font-size:12px}.toast span{display:block;color:#b7cec5;font-size:10px;margin-top:3px}
+    .mobile-nav{display:none}
+    @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@keyframes blink{0%,70%,100%{opacity:.25}35%{opacity:1}}
+    @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+    @media(max-width:1120px){.workspace{grid-template-columns:1fr}.right-stack{position:static;grid-template-columns:1fr 1fr}.phone{height:500px}.kpis{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.app{display:block}.sidebar{display:none}main{padding:18px 14px 86px}.topbar{align-items:flex-start}.title-wrap p{max-width:220px}.demo-badge{display:none}.top-actions .secondary{display:none}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{min-height:102px;padding:14px}.kpi strong{font-size:23px}.right-stack{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(4,230px)}.phone{height:520px}.mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:70;background:var(--panel);border-top:1px solid var(--line);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:none;color:var(--muted);font-size:9px;padding:5px}.mobile-nav b{display:block;font-size:15px;color:var(--accent);margin-bottom:2px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark" id="brandMark">CI</div><div><strong id="brandName">Casa Immo Store</strong><span>Prospect intelligence</span></div></div>
+    <div class="nav-label">Espace</div>
+    <nav class="nav">
+      <button class="active"><span class="nav-icon">⌂</span>Vue d'ensemble</button>
+      <button><span class="nav-icon">◎</span>Pipeline</button>
+      <button><span class="nav-icon">◇</span>Prospects</button>
+      <button><span class="nav-icon">↗</span>Relances</button>
+    </nav>
+    <div class="nav-label">Configuration</div>
+    <nav class="nav">
+      <button><span class="nav-icon">□</span>Sources</button>
+      <button><span class="nav-icon">◌</span>Automatisations</button>
+    </nav>
+    <div class="sidebar-foot"><div class="agent"><div class="avatar">SA</div><div><strong>Salma A.</strong><small>Conseillère immobilière</small></div></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="title-wrap"><h1>Bonjour Salma</h1><p>Voici les nouvelles opportunités à traiter aujourd'hui.</p></div>
+      <div class="top-actions"><span class="demo-badge">Mode démonstration</span><button class="icon-btn" id="themeBtn" aria-label="Changer le thème">◐</button><button class="secondary" id="resetTop">Réinitialiser</button></div>
+    </header>
+
+    <section class="kpis" aria-label="Indicateurs">
+      <article class="kpi"><div class="kpi-head"><span>Nouveaux prospects</span><span class="kpi-token">N</span></div><strong id="newMetric">12</strong><span class="trend" id="newTrend">+4 cette semaine</span></article>
+      <article class="kpi"><div class="kpi-head"><span>Prospects qualifiés</span><span class="kpi-token">Q</span></div><strong id="qualifiedMetric">8</strong><span class="trend">67% de qualification</span></article>
+      <article class="kpi"><div class="kpi-head"><span>Visites planifiées</span><span class="kpi-token">V</span></div><strong>5</strong><span class="trend">+2 depuis lundi</span></article>
+      <article class="kpi"><div class="kpi-head"><span>Temps de réponse</span><span class="kpi-token">T</span></div><strong>18s</strong><span class="trend neutral">Au lieu de 2h 14min</span></article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" id="pipelinePanel">
+        <div class="panel-head"><div><h2>Pipeline commercial</h2><p>Les prospects avancent selon leur niveau de qualification.</p></div><div class="panel-tools"><button class="secondary" id="filterBtn">Tous les agents</button></div></div>
+        <div class="pipeline">
+          <div class="lane" data-lane="new"><div class="lane-head"><span>Nouveau</span><span class="count" id="count-new">2</span></div><div id="lane-new"></div></div>
+          <div class="lane" data-lane="qualified"><div class="lane-head"><span>Qualifié</span><span class="count" id="count-qualified">2</span></div><div id="lane-qualified"></div></div>
+          <div class="lane" data-lane="visit"><div class="lane-head"><span>Visite</span><span class="count" id="count-visit">1</span></div><div id="lane-visit"></div></div>
+          <div class="lane" data-lane="closed"><div class="lane-head"><span>Décision</span><span class="count" id="count-closed">1</span></div><div id="lane-closed"></div></div>
+        </div>
+      </section>
+
+      <div class="right-stack">
+        <section class="panel" id="simulationPanel">
+          <div class="panel-head"><div><h2>Qualification automatique</h2><p>Simulation d'un prospect entrant sur WhatsApp.</p></div></div>
+          <div class="phone-wrap"><div class="phone"><div class="phone-bar"><div class="phone-avatar" id="phoneBrandMark">CI</div><div><strong id="phoneBrandName">Casa Immo Store</strong><small>Répond généralement instantanément</small></div><span class="phone-menu">⋮</span></div><div class="chat" id="chat"></div><div class="composer"><input value="Écrivez un message" readonly aria-label="Message"><button class="send-dot" aria-label="Envoyer">›</button></div></div></div>
+          <div class="sim-actions"><button class="primary" id="simulateBtn">Lancer la simulation</button><button class="secondary" id="resetBtn">Recommencer</button></div>
+        </section>
+
+        <section class="panel"><div class="panel-head"><div><h2>Fiche prospect</h2><p>Mise à jour à partir de la conversation.</p></div></div><div class="detail" id="detail"></div></section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="mobile-nav" aria-label="Navigation mobile"><button><b>⌂</b>Accueil</button><button><b>◎</b>Pipeline</button><button><b>◇</b>Prospects</button><button><b>↗</b>Relances</button></nav>
+<div class="toast" id="toast" role="status"><strong>Nouveau prospect qualifié</strong><span>Yasmine Benali a été ajoutée au pipeline.</span></div>
+
+<script>
+const brandKey=new URLSearchParams(location.search).get('brand');
+const brands={
+  hj:{name:'H&J PROPERTIES',mark:'HJ'},
+  alwiam:{name:'Alwiam Immo',mark:'AI'},
+  bliss:{name:'The Bliss Agent',mark:'TB'},
+  ishiane:{name:'Ishiane',mark:'IS'},
+  tailored:{name:'Tailored Immo',mark:'TI'},
+  generic:{name:'CRM Immobilier',mark:'CRM'}
+};
+const brand=brands[brandKey]||{name:'Casa Immo Store',mark:'CI'};
+document.title=brand.name+' | Démo CRM';
+document.querySelector('#brandName').textContent=brand.name;
+document.querySelector('#brandMark').textContent=brand.mark;
+document.querySelector('#phoneBrandName').textContent=brand.name;
+document.querySelector('#phoneBrandMark').textContent=brand.mark;
+
+const baseLeads = [
+  {id:1,lane:'new',name:'Omar El Idrissi',phone:'+212 661 24 08 15',need:'Appartement',city:'Casablanca',budget:'Non défini',source:'Instagram',heat:'Nouveau'},
+  {id:2,lane:'new',name:'Nadia Amrani',phone:'+212 677 90 31 42',need:'Location',city:'Rabat',budget:'Non défini',source:'Site web',heat:'Nouveau'},
+  {id:3,lane:'qualified',name:'Mehdi Alaoui',phone:'+212 688 14 52 20',need:'Villa',city:'Dar Bouazza',budget:'3,2M MAD',source:'WhatsApp',heat:'Prioritaire'},
+  {id:4,lane:'qualified',name:'Sara Berrada',phone:'+212 632 71 10 09',need:'Appartement',city:'Casablanca',budget:'1,4M MAD',source:'Facebook',heat:'Qualifié'},
+  {id:5,lane:'visit',name:'Amine Tazi',phone:'+212 610 55 82 73',need:'Appartement',city:'Ain Diab',budget:'2,1M MAD',source:'WhatsApp',heat:'Visite jeudi'},
+  {id:6,lane:'closed',name:'Lina Bennani',phone:'+212 699 20 44 11',need:'Studio',city:'Casablanca',budget:'920K MAD',source:'Site web',heat:'Offre envoyée'}
+];
+const demoLead={id:99,lane:'qualified',name:'Yasmine Benali',phone:'+212 650 28 41 76',need:'Appartement',city:'Casablanca',budget:'1,5M MAD',source:'WhatsApp',heat:'Prioritaire'};
+let leads=[],selectedId=3,running=false,timers=[];
+const $=id=>document.getElementById(id);
+const initials=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function renderPipeline(){
+  ['new','qualified','visit','closed'].forEach(lane=>{
+    const items=leads.filter(x=>x.lane===lane);
+    $('count-'+lane).textContent=items.length;
+    $('lane-'+lane).innerHTML=items.map(x=>`<article class="lead ${x.id===selectedId?'selected':''}" data-id="${x.id}" tabindex="0"><div class="lead-top"><div><strong>${esc(x.name)}</strong><small>${esc(x.city)} · ${esc(x.source)}</small></div><span class="budget">${esc(x.budget)}</span></div><div class="lead-meta"><span class="tag">${esc(x.need)}</span><span class="tag ${x.heat==='Prioritaire'?'hot':''}">${esc(x.heat)}</span></div></article>`).join('');
+  });
+  document.querySelectorAll('.lead').forEach(el=>{const open=()=>{selectedId=Number(el.dataset.id);renderPipeline();renderDetail();};el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
+}
+function renderDetail(){
+  const x=leads.find(v=>v.id===selectedId)||demoLead;
+  $('detail').innerHTML=`<div class="detail-person"><div class="big-avatar">${esc(initials(x.name))}</div><div><h3>${esc(x.name)}</h3><p>${esc(x.phone)} · ${esc(x.source)}</p></div></div><div class="detail-grid"><div class="field"><label>Projet</label><strong>${esc(x.need)}</strong></div><div class="field"><label>Ville</label><strong>${esc(x.city)}</strong></div><div class="field"><label>Budget</label><strong>${esc(x.budget)}</strong></div><div class="field"><label>Statut</label><strong>${esc(x.heat)}</strong></div></div><div class="activity"><h4>Activité récente</h4><div class="event"><i class="event-mark"></i><span>Fiche prospect mise à jour<small>Informations centralisées automatiquement</small></span></div><div class="event"><i class="event-mark"></i><span>Message WhatsApp reçu<small>Source identifiée et conversation enregistrée</small></span></div></div>`;
+}
+const initialChat=[
+  ['user','Bonjour, je cherche un appartement à Casablanca.'],
+  ['bot',`Bonjour, bienvenue chez ${brand.name}. Je vais vous aider à préciser votre recherche. Souhaitez-vous acheter ou louer ?`],
+  ['user','Je souhaite acheter.']
+];
+const simulation=[
+  ['bot','Très bien. Dans quel quartier souhaitez-vous idéalement trouver votre appartement ?'],
+  ['user','Maarif ou Racine.'],
+  ['bot','Quel budget approximatif avez-vous prévu ?'],
+  ['user','Environ 1,5 million de dirhams.'],
+  ['bot','Merci Yasmine. Votre recherche est enregistrée. Une conseillère va vous proposer une sélection adaptée et vous contacter prochainement.']
+];
+function bubble(type,text){const d=document.createElement('div');d.className='bubble '+type;d.innerHTML=`${esc(text)}<time>${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</time>`;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;}
+function renderInitialChat(){$('chat').innerHTML='';initialChat.forEach(x=>bubble(x[0],x[1]));}
+function typing(){const d=document.createElement('div');d.className='bubble user typing';d.id='typing';d.innerHTML='<i></i><i></i><i></i>';$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;}
+function runSimulation(){
+  if(running)return;running=true;$('simulateBtn').disabled=true;$('simulateBtn').textContent='Qualification en cours';
+  let delay=300;simulation.forEach((msg,i)=>{timers.push(setTimeout(()=>{const t=$('typing');if(t)t.remove();bubble(msg[0],msg[1]);if(i<simulation.length-1){typing();}if(i===simulation.length-1)completeSimulation();},delay));delay+=msg[1].length*10+650;});
+}
+function completeSimulation(){
+  if(!leads.some(x=>x.id===demoLead.id))leads.unshift({...demoLead});selectedId=99;running=false;$('simulateBtn').textContent='Simulation terminée';
+  $('newMetric').textContent='13';$('qualifiedMetric').textContent='9';$('newTrend').textContent='+5 cette semaine';renderPipeline();renderDetail();
+  $('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3500);
+}
+function resetDemo(){timers.forEach(clearTimeout);timers=[];running=false;leads=baseLeads.map(x=>({...x}));selectedId=3;$('simulateBtn').disabled=false;$('simulateBtn').textContent='Lancer la simulation';$('newMetric').textContent='12';$('qualifiedMetric').textContent='8';$('newTrend').textContent='+4 cette semaine';$('toast').classList.remove('show');renderInitialChat();renderPipeline();renderDetail();}
+$('simulateBtn').onclick=runSimulation;$('resetBtn').onclick=resetDemo;$('resetTop').onclick=resetDemo;
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('crm-theme',document.body.classList.contains('dark')?'dark':'light');};
+$('filterBtn').onclick=()=>{const b=$('filterBtn');b.textContent=b.textContent==='Tous les agents'?'Salma A.':'Tous les agents';};
+if(localStorage.getItem('crm-theme')==='dark')document.body.classList.add('dark');resetDemo();
+</script>
+</body>
+</html>
